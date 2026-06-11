@@ -398,3 +398,5 @@ export function decode(
   if (offset !== data.byteLength) throw "Remaining bytes"
   return ret
 }
+
+export default { encode, decode }
