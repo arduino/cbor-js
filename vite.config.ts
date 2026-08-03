@@ -5,7 +5,6 @@ export default defineConfig({
   plugins: [
     dts({
       entryRoot: "src",
-      insertTypesEntry: true,
       outDirs: [
         { dir: "dist/esm", moduleFormat: "esm" },
         { dir: "dist/cjs", moduleFormat: "cjs" }
