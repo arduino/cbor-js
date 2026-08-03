@@ -10,14 +10,19 @@
   "license": "MIT",
   "author": "Patrick Gansterer <paroga@paroga.com> (http://paroga.com/)",
   "type": "module",
-  "main": "dist/cbor.cjs",
-  "module": "dist/cbor.js",
-  "types": "dist/cbor.d.ts",
+  "main": "dist/cjs/cbor.cjs",
+  "module": "dist/esm/cbor.js",
+  "types": "dist/esm/cbor.d.mts",
   "exports": {
     ".": {
-      "types": "./dist/cbor.d.ts",
-      "import": "./dist/cbor.js",
-      "require": "./dist/cbor.cjs"
+      "import": {
+        "types": "./dist/esm/cbor.d.mts",
+        "default": "./dist/esm/cbor.js"
+      },
+      "require": {
+        "types": "./dist/cjs/cbor.d.cts",
+        "default": "./dist/cjs/cbor.cjs"
+      }
     }
   },
   "files": [
@@ -25,7 +30,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "http://github.com/arduino/cbor-js.git"
+    "url": "git+https://github.com/arduino/cbor-js.git"
   },
   "scripts": {
     "build": "vite build",
@@ -36,6 +41,7 @@
     "format:check": "prettier --check ."
   },
   "devDependencies": {
+    "@types/node": "^24.13.3",
     "prettier": "^3.3.0",
     "typescript": "^5.4.0",
     "unplugin-dts": "^1.0.0",

@@ -5,7 +5,11 @@ export default defineConfig({
   plugins: [
     dts({
       entryRoot: "src",
-      insertTypesEntry: true
+      insertTypesEntry: true,
+      outDirs: [
+        { dir: "dist/esm", moduleFormat: "esm" },
+        { dir: "dist/cjs", moduleFormat: "cjs" }
+      ]
     })
   ],
   build: {
@@ -17,10 +21,13 @@ export default defineConfig({
     lib: {
       entry: "./src/cbor.ts",
       formats: ["es", "cjs"],
-      fileName: format => (format === "es" ? "cbor.js" : "cbor.cjs")
+      fileName: (format, entryName) => `${format === "es" ? "esm" : "cjs"}/${entryName}.${format === "es" ? "js" : "cjs"}`
     },
     rollupOptions: {
-      treeshake: true
+      treeshake: true,
+      output: {
+        exports: "named"
+      }
     }
   }
 })
