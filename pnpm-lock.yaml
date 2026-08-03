@@ -8,6 +8,9 @@ importers:
 
   .:
     devDependencies:
+      '@types/node':
+        specifier: ^24.13.3
+        version: 24.13.3
       prettier:
         specifier: ^3.3.0
         version: 3.8.3
@@ -16,13 +19,13 @@ importers:
         version: 5.9.3
       unplugin-dts:
         specifier: ^1.0.0
-        version: 1.0.1(esbuild@0.27.7)(rollup@4.60.4)(typescript@5.9.3)(vite@7.3.3)
+        version: 1.0.1(esbuild@0.27.7)(rollup@4.60.4)(typescript@5.9.3)(vite@7.3.3(@types/node@24.13.3))
       vite:
         specifier: ^7.0.0
-        version: 7.3.3
+        version: 7.3.3(@types/node@24.13.3)
       vitest:
         specifier: ^4.0.0
-        version: 4.1.7(vite@7.3.3)
+        version: 4.1.7(@types/node@24.13.3)(vite@7.3.3(@types/node@24.13.3))
 
 packages:
 
@@ -360,6 +363,9 @@ packages:
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
 
+  '@types/node@24.13.3':
+    resolution: {integrity: sha512-Dh8vAsV36ig5wa9OX4pXvMc9D3Veibfw2wix0CUwYODLD8nkj9UsLjASr49nPg+2eKzxhBV+v7L8pXvT4e639Q==}
+
   '@vitest/expect@4.1.7':
     resolution: {integrity: sha512-1R+tw0ortHEbZDGMymm+pN7/AFQ/RkFFdtd7EN+VBpynKmLbP8A3rpEXdshBJ7+8hQ9zBJh/i1s0yKNtxAnU7w==}
 
@@ -562,6 +568,9 @@ packages:
 
   ufo@1.6.4:
     resolution: {integrity: sha512-JFNbkD1Svwe0KvGi8GOeLcP4kAWQ609twvCdcHxq1oSL8svv39ZuSvajcD8B+5D0eL4+s1Is2D/O6KN3qcTeRA==}
+
+  undici-types@7.18.2:
+    resolution: {integrity: sha512-AsuCzffGHJybSaRrmr5eHr81mwJU3kjw6M+uprWvCXiNeN9SOGwQ3Jn8jb8m3Z6izVgknn1R0FTCEAP2QrLY/w==}
 
   unplugin-dts@1.0.1:
     resolution: {integrity: sha512-EdJZxdWP4Tm/xhe58/zAge3Tu0OKDYygm8rucRrcCZ4XzgA31jexUKhaJuEMddOPBDs9ONnq6vwigbjeBqkfuw==}
@@ -884,6 +893,10 @@ snapshots:
 
   '@types/estree@1.0.9': {}
 
+  '@types/node@24.13.3':
+    dependencies:
+      undici-types: 7.18.2
+
   '@vitest/expect@4.1.7':
     dependencies:
       '@standard-schema/spec': 1.1.0
@@ -893,13 +906,13 @@ snapshots:
       chai: 6.2.2
       tinyrainbow: 3.1.0
 
-  '@vitest/mocker@4.1.7(vite@7.3.3)':
+  '@vitest/mocker@4.1.7(vite@7.3.3(@types/node@24.13.3))':
     dependencies:
       '@vitest/spy': 4.1.7
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 7.3.3
+      vite: 7.3.3(@types/node@24.13.3)
 
   '@vitest/pretty-format@4.1.7':
     dependencies:
@@ -1112,7 +1125,9 @@ snapshots:
 
   ufo@1.6.4: {}
 
-  unplugin-dts@1.0.1(esbuild@0.27.7)(rollup@4.60.4)(typescript@5.9.3)(vite@7.3.3):
+  undici-types@7.18.2: {}
+
+  unplugin-dts@1.0.1(esbuild@0.27.7)(rollup@4.60.4)(typescript@5.9.3)(vite@7.3.3(@types/node@24.13.3)):
     dependencies:
       '@rollup/pluginutils': 5.3.0(rollup@4.60.4)
       '@volar/typescript': 2.4.28
@@ -1126,7 +1141,7 @@ snapshots:
     optionalDependencies:
       esbuild: 0.27.7
       rollup: 4.60.4
-      vite: 7.3.3
+      vite: 7.3.3(@types/node@24.13.3)
     transitivePeerDependencies:
       - supports-color
 
@@ -1137,7 +1152,7 @@ snapshots:
       picomatch: 4.0.4
       webpack-virtual-modules: 0.6.2
 
-  vite@7.3.3:
+  vite@7.3.3(@types/node@24.13.3):
     dependencies:
       esbuild: 0.27.7
       fdir: 6.5.0(picomatch@4.0.4)
@@ -1146,12 +1161,13 @@ snapshots:
       rollup: 4.60.4
       tinyglobby: 0.2.16
     optionalDependencies:
+      '@types/node': 24.13.3
       fsevents: 2.3.3
 
-  vitest@4.1.7(vite@7.3.3):
+  vitest@4.1.7(@types/node@24.13.3)(vite@7.3.3(@types/node@24.13.3)):
     dependencies:
       '@vitest/expect': 4.1.7
-      '@vitest/mocker': 4.1.7(vite@7.3.3)
+      '@vitest/mocker': 4.1.7(vite@7.3.3(@types/node@24.13.3))
       '@vitest/pretty-format': 4.1.7
       '@vitest/runner': 4.1.7
       '@vitest/snapshot': 4.1.7
@@ -1168,8 +1184,10 @@ snapshots:
       tinyexec: 1.2.2
       tinyglobby: 0.2.16
       tinyrainbow: 3.1.0
-      vite: 7.3.3
+      vite: 7.3.3(@types/node@24.13.3)
       why-is-node-running: 2.3.0
+    optionalDependencies:
+      '@types/node': 24.13.3
     transitivePeerDependencies:
       - msw
 
