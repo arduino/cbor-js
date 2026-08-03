@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "last-release-sha": "02830d6d0627817edd054b5906c9ca139ed85904",
+  "packages": {
+    ".": {
+      "release-type": "node",
+      "package-name": "@arduino/cbor-js",
+      "changelog-path": "CHANGELOG.md",
+      "include-v-in-tag": true,
+      "bump-minor-pre-major": true,
+      "bump-patch-for-minor-pre-major": true
+    }
+  }
+}
