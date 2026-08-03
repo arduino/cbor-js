@@ -48,6 +48,8 @@ jobs:
 
       - run: pnpm run build
 
+      - run: pnpm run check-exports
+
       # Trusted publishing (OIDC) requires npm >= 11.5.1. No NODE_AUTH_TOKEN needed.
       - run: npm install -g npm@latest
 
